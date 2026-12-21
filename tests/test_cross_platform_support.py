@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import shutil
+import sys
 from pathlib import Path
 
 import pytest
@@ -88,6 +89,18 @@ def test_discover_backend_missing_when_no_candidates(
 
     assert backend.kind == "missing"
     assert backend.available is False
+
+
+def test_discover_backend_prefers_importable_pymol2_over_path(tmp_path, monkeypatch) -> None:
+    monkeypatch.delenv("PYMOL_EXECUTABLE", raising=False)
+    monkeypatch.setattr(importlib.util, "find_spec", lambda _: object())
+    monkeypatch.setattr(backend_discovery, "_can_import_pymol2", lambda: True)
+    monkeypatch.setattr(shutil, "which", lambda _: "/usr/bin/pymol")
+
+    backend = backend_discovery.discover_backend(tmp_path)
+
+    assert backend.kind == "python_pymol2"
+    assert backend.command == [sys.executable]
 
 
 def test_portable_scripts_exist() -> None:

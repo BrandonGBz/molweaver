@@ -23,7 +23,13 @@ python -m ruff check .
 python -m pytest
 ```
 
-Real PyMOL rendering tests are currently local/manual because CI does not install PyMOL.
+Install the development and MCP extras with `python -m pip install ".[dev,mcp]"`
+before running the full unit suite.
+
+With PyMOL available, run `python -m pytest -s tests/pymol_smoke.py` separately.
+This downloads the public RCSB structure 1GYC and checks inspection, alignment,
+PNG rendering and artifact downloads. GitHub Actions runs this check in its
+dedicated PyMOL Smoke workflow.
 
 ## Presets
 

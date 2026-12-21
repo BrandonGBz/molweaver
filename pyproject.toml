@@ -1,10 +1,14 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "molweaver"
 version = "0.3.0a0"
 description = "Local agent-ready control layer for PyMOL molecular visualization and structural workflows."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
 authors = [{ name = "Brandon Gonzalez Baez" }]
 dependencies = [
   "fastapi>=0.111,<1.0",
@@ -20,6 +24,23 @@ dev = [
 ]
 mcp = [
   "mcp[cli]>=1.0,<2.0",
+]
+
+[tool.setuptools]
+py-modules = [
+  "alignment_job",
+  "alignment_tools",
+  "analysis_job",
+  "app",
+  "artifact_export",
+  "backend_discovery",
+  "mcp_server",
+  "pymol_renderer",
+  "render_job",
+  "scene_operations",
+  "schemas",
+  "source_resolver",
+  "structure_analyzer",
 ]
 
 [tool.pytest.ini_options]

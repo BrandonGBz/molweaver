@@ -144,22 +144,20 @@ ensure_pymol_env() {
 }
 
 ensure_venv() {
-  local python_bin="python3"
+  local api_python="$VENV_PYTHON"
 
-  if ! python3_version_ok; then
-    log "Python 3.10+ no encontrado en el sistema. Usando el Python del entorno PyMOL."
-    ensure_pymol_env
-    python_bin="$PYMOL_PYTHON"
-  fi
-
-  if [ ! -x "$VENV_PYTHON" ]; then
-    log "Creando entorno virtual .venv..."
-    "$python_bin" -m venv "$VENV_DIR"
+  if ! "$VENV_PYTHON" -m pip --version >/dev/null 2>&1; then
+    if python3_version_ok && python3 -m venv "$VENV_DIR"; then
+      log "Entorno virtual .venv listo."
+    else
+      log "No se pudo preparar .venv. Usando el Python del entorno PyMOL."
+      api_python="$PYMOL_PYTHON"
+    fi
   fi
 
   log "Actualizando pip e instalando dependencias..."
-  "$VENV_PYTHON" -m pip install --upgrade pip
-  "$VENV_PYTHON" -m pip install -r "$ROOT_DIR/requirements.txt"
+  "$api_python" -m pip install --upgrade pip
+  "$api_python" -m pip install -r "$ROOT_DIR/requirements.txt"
 }
 
 ensure_env_file() {
@@ -169,9 +167,9 @@ ensure_env_file() {
   fi
 }
 
+ensure_pymol_env
 ensure_venv
 ensure_env_file
-ensure_pymol_env
 
 log "Instalacion completada."
 echo "  API: http://127.0.0.1:${PORT}"

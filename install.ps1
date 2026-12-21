@@ -28,7 +28,8 @@ function Get-PythonLauncher {
 }
 
 $launcher = Get-PythonLauncher
-& $launcher.Command @launcher.Args -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)"
+$launcherArgs = $launcher.Args
+& $launcher.Command @launcherArgs -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)"
 if ($LASTEXITCODE -ne 0) {
     throw "Se requiere Python 3.10 o superior."
 }
@@ -36,12 +37,15 @@ if ($LASTEXITCODE -ne 0) {
 $venvPython = Join-Path $ApiDir ".venv\Scripts\python.exe"
 if (!(Test-Path -LiteralPath $venvPython)) {
     Write-Section "Creating .venv..."
-    & $launcher.Command @launcher.Args -m venv (Join-Path $ApiDir ".venv")
+    & $launcher.Command @launcherArgs -m venv (Join-Path $ApiDir ".venv")
+    if ($LASTEXITCODE -ne 0) { throw "Could not create the API virtual environment." }
 }
 
 Write-Section "Updating pip and installing dependencies..."
 & $venvPython -m pip install --upgrade pip
+if ($LASTEXITCODE -ne 0) { throw "Could not upgrade pip." }
 & $venvPython -m pip install -r (Join-Path $ApiDir "requirements.txt")
+if ($LASTEXITCODE -ne 0) { throw "Could not install the API dependencies." }
 
 $envFile = Join-Path $ApiDir ".env"
 $envExample = Join-Path $ApiDir ".env.example"
@@ -59,6 +63,7 @@ if (!(Test-Path -LiteralPath $pymolPython)) {
 }
 
 & $pymolPython -c "import pymol2; print('PyMOL/pymol2 ready')"
+if ($LASTEXITCODE -ne 0) { throw "Could not import pymol2 in the local PyMOL environment." }
 
 Write-Section "Installation complete."
 Write-Host "  API: http://127.0.0.1:$Port"
