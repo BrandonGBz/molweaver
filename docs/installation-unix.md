@@ -20,7 +20,8 @@ One-command install:
 
 ## What the installer does
 
-- Creates or reuses `.venv`
+- Creates or reuses `.venv` when the system Python supports it
+- Installs the API in the PyMOL environment when the local Python cannot create a virtual environment
 - Installs `requirements.txt`
 - Creates or reuses `tools/pymol_env`
 - Creates `.env` from `.env.example` when needed
