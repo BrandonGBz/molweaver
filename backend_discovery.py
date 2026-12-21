@@ -60,16 +60,6 @@ def discover_backend(base_dir: Path | None = None) -> Backend:
             allow_unsafe,
         )
 
-    executable = shutil.which("pymol")
-    if executable:
-        return Backend(
-            True,
-            "pymol_executable",
-            [executable],
-            "PyMOL detected in PATH.",
-            allow_unsafe,
-        )
-
     from importlib.util import find_spec
 
     if find_spec("pymol2") and _can_import_pymol2():
@@ -78,6 +68,16 @@ def discover_backend(base_dir: Path | None = None) -> Backend:
             "python_pymol2",
             [sys.executable],
             "pymol2 module available in the Python runtime that runs this API.",
+            allow_unsafe,
+        )
+
+    executable = shutil.which("pymol")
+    if executable:
+        return Backend(
+            True,
+            "pymol_executable",
+            [executable],
+            "PyMOL detected in PATH.",
             allow_unsafe,
         )
 

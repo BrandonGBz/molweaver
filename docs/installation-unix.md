@@ -28,8 +28,15 @@ One-command install:
 - Falls back to a local `micromamba` download when no package manager is installed
 - Verifies `pymol2` inside the local PyMOL environment
 
+## WSL2
+
+Clone with Git inside WSL and use a directory in your Linux home, such as
+`~/projects/molweaver`. Run the Linux installer from that clone. Create a
+separate clone and environments for native Windows.
+
 ## Notes
 
 - Headless Linux systems may need Xvfb or OpenGL support for full rendering.
 - macOS requires a conda-forge build of `pymol-open-source`.
+- Keep the shell and conda environment on the same CPU architecture on macOS.
 - The API still runs locally on `127.0.0.1` by default.

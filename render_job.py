@@ -27,7 +27,6 @@ def main() -> None:
             from pymol import cmd
 
             warnings = _render_scene(cmd, spec)
-            cmd.quit()
         _write_result(
             result_path,
             {"ok": True, "output_path": spec["output_path"], "warnings": warnings},
@@ -254,3 +253,11 @@ def _write_result(result_path: str, result: dict[str, Any]) -> None:
 
 if __name__ == "__main__":
     main()
+elif __name__ == "pymol":
+    # PyMOL executes scripts passed to its CLI in the pymol namespace.
+    from pymol import cmd
+
+    try:
+        main()
+    finally:
+        cmd.quit()

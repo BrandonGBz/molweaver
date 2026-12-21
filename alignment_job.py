@@ -28,7 +28,6 @@ def main() -> None:
             from pymol import cmd
 
             payload = _run_alignment(cmd, spec)
-            cmd.quit()
         _write_result(result_path, {"ok": True, **payload})
     except Exception as exc:
         _write_result(
@@ -180,3 +179,11 @@ def _write_result(result_path: str, result: dict[str, Any]) -> None:
 
 if __name__ == "__main__":
     main()
+elif __name__ == "pymol":
+    # PyMOL executes scripts passed to its CLI in the pymol namespace.
+    from pymol import cmd
+
+    try:
+        main()
+    finally:
+        cmd.quit()
