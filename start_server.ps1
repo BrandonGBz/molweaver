@@ -10,8 +10,11 @@ $Python = Join-Path $ApiDir ".venv\Scripts\python.exe"
 
 if (!(Test-Path -LiteralPath $Python)) {
     py -3 -m venv (Join-Path $ApiDir ".venv")
+    if ($LASTEXITCODE -ne 0) { throw "Could not create the API virtual environment." }
     & $Python -m pip install --upgrade pip
+    if ($LASTEXITCODE -ne 0) { throw "Could not upgrade pip." }
     & $Python -m pip install -r (Join-Path $ApiDir "requirements.txt")
+    if ($LASTEXITCODE -ne 0) { throw "Could not install the API dependencies." }
 }
 
 Set-Location $ApiDir
